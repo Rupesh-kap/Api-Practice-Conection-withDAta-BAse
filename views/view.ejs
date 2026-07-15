@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view table </title>
+</head>
+<body>
+    <style>table,th,td{border:1px solid rgb(189, 53, 53)}</style>
+    <h2>👇 This is the content of the user👇  &nbsp OR &nbsp Want to Add User in the Data Base <a href="/user/add">Add</a>   </h2> 
+    <table>
+        <tr>
+            <th>I.D.</th>
+            <th>Email</th>
+            <th>User Name</th>
+            <th>EDIT name</th>
+            <th>Delete Record</th>
+        </tr>
+        <%for (let usr of result) {%>
+            <tr>
+                <td><%=usr.id%></td>
+                <td><%=usr.email%></td>
+                <td><%=usr.username%></td>
+                <td>
+                    <form method="GET" action="/user/<%=usr.id%>/edit">
+                        <button type="submit">EDIT👈</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="/user/<%=usr.id%>?_method=DELETE">
+                        <button type="submit">DELETE🗑️</button>
+                    </form>
+                </td>
+            </tr>
+         <% }%>
+    </table>
+
+
+</body>
+</html>
